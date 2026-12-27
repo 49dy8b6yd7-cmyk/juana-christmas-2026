@@ -122,11 +122,22 @@ button:active{transform:scale(.99)}
   margin:8px 0 18px;
   position:relative;
 }
+.single-rose{
+  font-size:120px;
+  line-height:1;
+  cursor:pointer;
+  filter:drop-shadow(0 12px 24px rgba(255,60,90,.35));
+  animation:roseFloat 2.4s ease-in-out infinite;
+  transition:transform .2s;
+}
+.single-rose:active{transform:scale(.95)}
 .bouquet{
   position:relative;
   width:240px;
   height:190px;
+  display:none;
 }
+.bouquet.show{display:block}
 .rose{
   position:absolute;
   font-size:60px;
@@ -150,16 +161,25 @@ button:active{transform:scale(.99)}
   0%,100%{transform:translateY(0) rotate(-2.5deg)}
   50%{transform:translateY(-9px) rotate(2.5deg)}
 }
+.tap-hint{
+  font-size:18px;
+  color:var(--gold-soft);
+  margin-top:12px;
+  animation:splashIn .6s ease both;
+}
 .rose-line{
   font-size:21px;
   line-height:1.45;
   color:#f7e6ea;
   max-width:320px;
-  margin:0 auto 8px;
-  animation:splashIn .75s ease .5s both;
+  margin:12px auto 8px;
+  display:none;
 }
+.rose-line.show{display:block;animation:splashIn .75s ease both}
 @keyframes splashIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){body:before{animation:none}.gift-box{animation:none}.screen{animation:none}.rose{animation:none}}
+.rose-continue{display:none;margin-top:16px}
+.rose-continue.show{display:block}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.gift-box{animation:none}.screen{animation:none}.rose{animation:none}.single-rose{animation:none}}
 </style>
 </head>
 <body>
@@ -171,8 +191,9 @@ button:active{transform:scale(.99)}
     </header>
     <main>
       <section class="screen active rose-screen" data-screen="roses">
-        <div class="rose-wrap" aria-hidden="true">
-          <div class="bouquet">
+        <div class="rose-wrap" id="roseWrap">
+          <div class="single-rose" id="singleRose">🌹</div>
+          <div class="bouquet" id="bouquet">
             <div class="rose">🌹</div>
             <div class="rose">🌹</div>
             <div class="rose">🌹</div>
@@ -182,8 +203,11 @@ button:active{transform:scale(.99)}
             <div class="rose">🌹</div>
           </div>
         </div>
-        <p class="rose-line">At the very least, here you go… a whole bouquet. One rose felt a little too simple for a beautiful soul like you.</p>
-        <div class="actions"><button class="primary" data-go="letter">Continue</button></div>
+        <p class="tap-hint" id="tapHint">Tap the rose</p>
+        <p class="rose-line" id="roseLine">At the very least, here you go… a whole bouquet. One rose felt a little too simple for a beautiful soul like you.</p>
+        <div class="actions rose-continue" id="roseContinue">
+          <button class="primary" data-go="letter">Continue</button>
+        </div>
       </section>
 
       <section class="screen" data-screen="letter">
@@ -371,6 +395,21 @@ button:active{transform:scale(.99)}
 const labels = {roses:"",letter:"Note",menu:"Christmas 2026",little:"Little Things",beautiful:"Beautiful",mother:"Mother",memories:"Memories",openwhen:"Open When",christmasletter:"Letter",surprise:"Surprise"};
 function show(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.dataset.screen===name));document.getElementById("progress").textContent=labels[name]||"";window.scrollTo({top:0,behavior:"smooth"});}
 document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)show(go.dataset.go);});
+
+// Single rose → bouquet
+const singleRose=document.getElementById("singleRose"),bouquet=document.getElementById("bouquet"),tapHint=document.getElementById("tapHint"),roseLine=document.getElementById("roseLine"),roseContinue=document.getElementById("roseContinue");
+if(singleRose){
+  singleRose.addEventListener("click",()=>{
+    singleRose.style.display="none";
+    tapHint.style.display="none";
+    bouquet.classList.add("show");
+    setTimeout(()=>{
+      roseLine.classList.add("show");
+      roseContinue.classList.add("show");
+    },700);
+  });
+}
+
 const giftBox=document.getElementById("giftBox"),poster=document.getElementById("poster"),ticketActions=document.getElementById("ticketActions"),giftHint=document.getElementById("giftHint");
 if(giftBox){giftBox.addEventListener("click",()=>{giftBox.classList.add("opened");if(giftHint)giftHint.style.display="none";setTimeout(()=>{poster.classList.add("show");setTimeout(()=>ticketActions.classList.add("show"),500);},300);});}
 </script>
