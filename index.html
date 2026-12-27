@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0610">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>For Juana · Christmas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0610;
+  --panel:rgba(18,10,22,.82);
+  --line:rgba(212,175,55,.28);
+  --text:#f8f4ea;
+  --muted:#b8a99a;
+  --soft:#e8dcc8;
+  --gold:#d4af37;
+  --gold-soft:#f0e6c8;
+  --crimson:#c45c5c;
+  --forest:#2d5a3d;
+  --cream:#f5efe0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+body{
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 20% 0%,rgba(212,175,55,.12),transparent 42%),
+    radial-gradient(ellipse at 80% 100%,rgba(196,92,92,.1),transparent 38%),
+    radial-gradient(ellipse at 50% 50%,rgba(45,90,61,.08),transparent 50%),
+    linear-gradient(180deg,#07040c 0%,#0a0610 50%,#0c0814 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(1.5px 1.5px at 20% 30%,rgba(255,255,255,.35),transparent),
+                   radial-gradient(1.5px 1.5px at 60% 70%,rgba(255,255,255,.25),transparent),
+                   radial-gradient(1px 1px at 40% 20%,rgba(255,255,255,.3),transparent),
+                   radial-gradient(1.5px 1.5px at 80% 40%,rgba(255,255,255,.2),transparent);
+  background-size:200px 200px, 180px 180px, 220px 220px, 160px 160px;
+  animation:snow 20s linear infinite;
+  opacity:.6;
+}
+@keyframes snow{to{background-position:0 200px, 40px 180px, -30px 220px, 20px 160px}}
+.app{min-height:100svh;display:flex;justify-content:center;position:relative;z-index:1}
+.shell{
+  width:min(100%,430px);
+  min-height:100svh;
+  padding:calc(16px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:24px;margin-bottom:6px}
+.progress{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:.7}
+main{flex:1;display:flex;align-items:stretch;min-height:0}
+.screen{width:100%;display:none;animation:enter .45s ease both}
+.screen.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h1,h2{font-family:"Playfair Display",serif;letter-spacing:-.02em;font-weight:500;margin:0 0 14px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05}
+h2{font-size:clamp(26px,7.5vw,36px);line-height:1.1}
+.script{font-family:"Dancing Script",cursive;font-weight:700;color:var(--gold-soft)}
+p{font-size:16px;line-height:1.65;color:var(--soft);margin:0 0 14px}
+.muted{color:var(--muted);font-size:14.5px}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+button,.choice{
+  width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(212,175,55,.35);
+  padding:14px 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;
+  transition:transform .15s ease,background .15s ease;
+  -webkit-tap-highlight-color:transparent;
+  color:var(--cream);background:rgba(20,12,24,.7);
+}
+button:hover,.choice:hover{transform:translateY(-1px);background:rgba(30,18,36,.85)}
+button:active{transform:scale(.99)}
+.primary{
+  background:linear-gradient(135deg,var(--gold),#e8c96a);
+  color:#1a1208;border-color:transparent;
+  font-weight:700;
+  box-shadow:0 6px 20px rgba(212,175,55,.25);
+}
+.secondary{background:rgba(20,12,24,.6);border-color:rgba(212,175,55,.25)}
+.back{
+  width:auto;min-height:34px;padding:7px 12px;border-radius:999px;font-size:13px;
+  margin-bottom:14px;background:rgba(12,8,16,.6);border-color:rgba(212,175,55,.3);color:var(--gold-soft);
+}
+.item-list{margin:12px 0}
+.item{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(212,175,55,.12);align-items:flex-start;
+}
+.item:last-child{border-bottom:0}
+.item span{flex:0 0 20px;color:var(--gold);font-size:12px;padding-top:2px}
+.item strong{display:block;font-size:15px;line-height:1.4;color:var(--cream);font-weight:600}
+.gallery{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0}
+.photo{border-radius:16px;overflow:hidden;background:rgba(20,12,24,.6);border:1px solid rgba(212,175,55,.2)}
+.photo img{width:100%;height:auto;display:block;max-height:320px;object-fit:cover}
+.photo figcaption{padding:10px 14px 14px;font-size:14px;color:var(--soft);line-height:1.45}
+.gift-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;margin:10px 0 20px;position:relative}
+.gift-box{width:160px;height:140px;position:relative;cursor:pointer;animation:shake 0.55s ease-in-out infinite;z-index:2}
+@keyframes shake{0%,100%{transform:rotate(-1.5deg)}25%{transform:rotate(1.5deg) translateY(-2px)}50%{transform:rotate(-1deg)}75%{transform:rotate(1deg) translateY(-1px)}}
+.gift-box.opened{animation:none}
+.box-body{width:140px;height:100px;background:linear-gradient(145deg,#c45c5c,#a84848);border-radius:8px;position:absolute;bottom:0;left:10px;box-shadow:0 12px 30px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.15)}
+.box-lid{width:150px;height:40px;background:linear-gradient(145deg,#d4af37,#b8962e);border-radius:6px 6px 4px 4px;position:absolute;top:20px;left:5px;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .45s ease}
+.gift-box.opened .box-lid{transform:translateY(-28px) rotate(-18deg)}
+.ribbon{position:absolute;width:14px;height:100%;background:var(--gold);left:73px;top:0}
+.ribbon-h{position:absolute;height:14px;width:100%;background:var(--gold);top:58px;left:0}
+.bow{position:absolute;top:6px;left:56px;font-size:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.poster-reveal{position:absolute;width:220px;opacity:0;transform:translateY(40px) scale(.85);transition:all .7s cubic-bezier(.2,.8,.2,1);z-index:1;pointer-events:none}
+.poster-reveal.show{opacity:1;transform:translateY(-20px) scale(1);pointer-events:auto}
+.poster-reveal img{width:100%;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:2px solid rgba(212,175,55,.4)}
+.ticket-actions{display:none;width:100%;margin-top:180px;text-align:center}
+.ticket-actions.show{display:block;animation:enter .5s ease .4s both}
+.letter{background:rgba(245,239,224,.04);border:1px solid rgba(212,175,55,.2);border-radius:16px;padding:18px;margin:12px 0}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.gift-box{animation:none}.screen{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="shell">
+    <header class="top">
+      <div></div>
+      <div class="progress" id="progress"></div>
+    </header>
+    <main>
+      <section class="screen active" data-screen="splash">
+        <div style="text-align:center;padding:30px 0 10px">
+          <div class="script" style="font-size:28px;margin-bottom:6px">Merry Christmas</div>
+          <h1>Mon Cherie <span style="color:var(--crimson)">❤️</span></h1>
+        </div>
+        <p>I made you this little app as a fun little project. Thought it would be an interesting way to give you a gift.</p>
+        <p>I know things have been a lot different this year, but I would never want you to feel that Santa forgot you. And I know I’m giving this to you on the day after Christmas — I’m really sorry about that, but I was trying to hang out with you yesterday 😂🤷.</p>
+        <p>Regardless, you still let me spend a good portion of the day with you and the girls on Christmas Eve, and I really appreciate all of it. I hope you enjoy your Christmas.</p>
+        <p class="script" style="font-size:20px;text-align:right;margin-top:8px">Love, Dom</p>
+        <div class="actions">
+          <button class="primary" data-go="menu">Continue</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="menu">
+        <div class="eyebrow">Christmas 2026</div>
+        <h2 class="script" style="font-size:32px">For Juana</h2>
+        <p class="muted">Tap any section. Or open the surprise when you’re ready.</p>
+        <div class="actions">
+          <button class="choice" data-go="little">The Little Things You Do</button>
+          <button class="choice" data-go="beautiful">Everything Beautiful About You</button>
+          <button class="choice" data-go="mother">The Incredible Mother You Are</button>
+          <button class="choice" data-go="memories">Our Memories</button>
+          <button class="choice" data-go="you">The Things That Make You, You</button>
+          <button class="choice" data-go="openwhen">Open When You Need It</button>
+          <button class="choice" data-go="letter">My Christmas Letter to You</button>
+          <button class="primary" data-go="surprise">🎁 Open Your Surprise</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="little">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">The little things</div>
+        <h2>What I notice.</h2>
+        <div class="item-list">
+          <div class="item"><span>01</span><div><strong>You’re still there when you don’t have to be.</strong></div></div>
+          <div class="item"><span>02</span><div><strong>You call me regularly in the mornings with the girls</strong> or after work, and you send snaps with pictures and videos of them all the time.</div></div>
+          <div class="item"><span>03</span><div><strong>You still let me be involved</strong> — going to the store, grabbing dinner, ordinary days that still feel like family.</div></div>
+          <div class="item"><span>04</span><div><strong>Even with the distance, you make me feel like I’m part of the family</strong> and you make it easy for me to be with the girls.</div></div>
+        </div>
+        <p style="margin-top:16px">I still love you more than anything. I just want you to be happy.</p>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="beautiful">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">Everything beautiful about you</div>
+        <h2>Your strength. Your light.</h2>
+        <p>You’re stronger than you give yourself credit for. You keep going even when things get heavy.</p>
+        <div class="item-list">
+          <div class="item"><span>✦</span><div><strong>Your resilience</strong> and the way you show up no matter what.</div></div>
+          <div class="item"><span>✦</span><div><strong>Your beauty</strong> and the way you carry yourself.</div></div>
+          <div class="item"><span>✦</span><div><strong>Your playful side</strong> and sense of humor.</div></div>
+          <div class="item"><span>✦</span><div><strong>How you make ordinary moments feel meaningful.</strong></div></div>
+        </div>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="mother">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">For Roxy & Izzy</div>
+        <h2>The incredible mother you are.</h2>
+        <p>Everything you do for the girls — I see it.</p>
+        <div class="item-list">
+          <div class="item"><span>01</span><div><strong>Making their days special</strong> and handling all the everyday details.</div></div>
+          <div class="item"><span>02</span><div><strong>Including me in family moments</strong> and continuing to show up for them.</div></div>
+          <div class="item"><span>03</span><div><strong>Working with me as parents</strong> even when it’s complicated.</div></div>
+        </div>
+        <p>You’re a vital part of this family — if not the most important one.</p>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="memories">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">Our memories</div>
+        <h2>Moments from this year.</h2>
+        <p class="muted">A few that stayed with me.</p>
+        <div class="gallery">
+          <figure class="photo">
+            <img src="photos/store.jpg" alt="Store day">
+            <figcaption>Ordinary store days that still felt like family.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="photos/beach.jpg" alt="Beach">
+            <figcaption>Beach day with the girls.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="photos/trampoline.jpg" alt="Trampoline">
+            <figcaption>All three of you, just hanging out.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="photos/family-hug.jpg" alt="Hug">
+            <figcaption>The kind of moment I keep.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="photos/studio.jpg" alt="Studio">
+            <figcaption>You and the girls looking beautiful.</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="photos/christmas-tree.jpg" alt="Tree">
+            <figcaption>Christmas lights and you.</figcaption>
+          </figure>
+        </div>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="you">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">The things that make you, you</div>
+        <h2>Your little world.</h2>
+        <div class="item-list">
+          <div class="item"><span>🌹</span><div><strong>Flowers</strong> — I started noticing how much you love them.</div></div>
+          <div class="item"><span>🧱</span><div><strong>LEGO botanical sets</strong> — we pick them out together.</div></div>
+          <div class="item"><span>🧚</span><div><strong>Tinker Bell</strong> and the little things you send.</div></div>
+          <div class="item"><span>😂</span><div><strong>Our jokes</strong> — Red Head Baddie, “Shut up, I’ll fight you,” “Duh, I’m lovable.”</div></div>
+        </div>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="openwhen">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">Open when you need it</div>
+        <h2>For the hard days.</h2>
+        <div class="letter">
+          <strong>When you’re overwhelmed</strong><br>
+          You’re stronger than you think. You’ve already proven it. Take a breath. I’m here if you want me to be.
+        </div>
+        <div class="letter">
+          <strong>When you need a reminder</strong><br>
+          Have I told you how much I appreciate you today? I appreciate you more than you’ll ever know. Te amo, mi amor.
+        </div>
+        <div class="actions"><button class="secondary" data-go="menu">Back</button></div>
+      </section>
+
+      <section class="screen" data-screen="letter">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">My Christmas letter</div>
+        <h2 class="script" style="font-size:28px">Juana,</h2>
+        <p>I see you. I notice you. I appreciate you.</p>
+        <p>Thank you for the little things and the big ones. Thank you for Roxy and Izzy. Thank you for still making space for me.</p>
+        <p>You are still my favorite person. You still mean the world to me. You are a vital part of our family — if not the most important one. We love you and appreciate you so much.</p>
+        <p>I hope you enjoy your Christmas.</p>
+        <p class="script" style="font-size:22px;margin-top:12px">With love,<br>Dom</p>
+        <div class="actions">
+          <button class="primary" data-go="surprise">There’s one more thing…</button>
+          <button class="secondary" data-go="menu">Back</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="surprise">
+        <button class="back" data-go="menu">← Back</button>
+        <div class="eyebrow">Your surprise</div>
+        <h2 style="text-align:center">Tap the box</h2>
+        <div class="gift-wrap">
+          <div class="poster-reveal" id="poster">
+            <img src="photos/feid-poster.jpg" alt="Feid Ferxxo Green Star Tour 2027">
+          </div>
+          <div class="gift-box" id="giftBox">
+            <div class="box-lid"></div>
+            <div class="box-body">
+              <div class="ribbon"></div>
+              <div class="ribbon-h"></div>
+            </div>
+            <div class="bow">🎀</div>
+          </div>
+          <p class="muted" id="giftHint" style="margin-top:12px">Shake & open</p>
+        </div>
+        <div class="ticket-actions" id="ticketActions">
+          <p style="margin-bottom:12px">Two tickets to Feid · Ferxxo<br>The Green Star Tour 2027</p>
+          <a class="primary" href="https://www.ticketmaster.com/api/user/passbook/pkpass/vv1AaZk4NGkd1rcLp.OPEN_PLATFORM.c32f81412db7f9284054653de43416fc.5bff3baa9f46a4e9d6ae00eaabbc5c6a.HOST.IOS.tmbb.NFC.342ace8ec272dac3a4edb5f749343da00e316e500b9b86c26380ef6d1b8fd9de" target="_blank" style="display:block;text-align:center;text-decoration:none">
+            Add to Apple Wallet
+          </a>
+          <p class="muted" style="margin-top:14px">Honda Center · Anaheim · April 25, 2027</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+const labels = {splash:"",menu:"Christmas 2026",little:"Little Things",beautiful:"Beautiful",mother:"Mother",memories:"Memories",you:"You",openwhen:"Open When",letter:"Letter",surprise:"Surprise"};
+function show(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.dataset.screen===name));document.getElementById("progress").textContent=labels[name]||"";window.scrollTo({top:0,behavior:"smooth"});}
+document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)show(go.dataset.go);});
+const giftBox=document.getElementById("giftBox"),poster=document.getElementById("poster"),ticketActions=document.getElementById("ticketActions"),giftHint=document.getElementById("giftHint");
+if(giftBox){giftBox.addEventListener("click",()=>{giftBox.classList.add("opened");if(giftHint)giftHint.style.display="none";setTimeout(()=>{poster.classList.add("show");setTimeout(()=>ticketActions.classList.add("show"),500);},300);});}
+</script>
+</body>
+</html>
