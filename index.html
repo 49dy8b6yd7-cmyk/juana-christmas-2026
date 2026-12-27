@@ -297,27 +297,27 @@ button:active{transform:scale(.99)}
         <p class="muted">A few that stayed with me.</p>
         <div class="gallery">
           <figure class="photo">
-            <img src="photos/store.jpg" alt="Store day">
-            <figcaption>Ordinary store days that still felt like family.</figcaption>
+            <img src="photos/IMG_0767.jpeg" alt="Memory">
+            <figcaption>Ordinary days that still felt like family.</figcaption>
           </figure>
           <figure class="photo">
-            <img src="photos/beach.jpg" alt="Beach">
+            <img src="photos/IMG_0971.jpeg" alt="Memory">
             <figcaption>Beach day with the girls.</figcaption>
           </figure>
           <figure class="photo">
-            <img src="photos/trampoline.jpg" alt="Trampoline">
+            <img src="photos/IMG_1081.jpeg" alt="Memory">
             <figcaption>All three of you, just hanging out.</figcaption>
           </figure>
           <figure class="photo">
-            <img src="photos/family-hug.jpg" alt="Hug">
+            <img src="photos/IMG_1672.jpeg" alt="Memory">
             <figcaption>The kind of moment I keep.</figcaption>
           </figure>
           <figure class="photo">
-            <img src="photos/studio.jpg" alt="Studio">
+            <img src="photos/IMG_1680.jpeg" alt="Memory">
             <figcaption>You and the girls looking beautiful.</figcaption>
           </figure>
           <figure class="photo">
-            <img src="photos/christmas-tree.jpg" alt="Tree">
+            <img src="photos/IMG_1997.jpeg" alt="Memory">
             <figcaption>Christmas lights and you.</figcaption>
           </figure>
         </div>
@@ -368,7 +368,7 @@ button:active{transform:scale(.99)}
         <h2 style="text-align:center">Tap the box</h2>
         <div class="gift-wrap">
           <div class="poster-reveal" id="poster">
-            <img src="photos/feid-poster.jpg" alt="Feid Ferxxo Green Star Tour 2027">
+            <img src="photos/IMG_2925.png" alt="Feid Ferxxo Green Star Tour 2027">
           </div>
           <div class="gift-box" id="giftBox">
             <div class="box-lid"></div>
@@ -396,7 +396,6 @@ const labels = {roses:"",letter:"Note",menu:"Christmas 2026",little:"Little Thin
 function show(name){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.dataset.screen===name));document.getElementById("progress").textContent=labels[name]||"";window.scrollTo({top:0,behavior:"smooth"});}
 document.addEventListener("click",e=>{const go=e.target.closest("[data-go]");if(go)show(go.dataset.go);});
 
-// Single rose → bouquet
 const singleRose=document.getElementById("singleRose"),bouquet=document.getElementById("bouquet"),tapHint=document.getElementById("tapHint"),roseLine=document.getElementById("roseLine"),roseContinue=document.getElementById("roseContinue");
 if(singleRose){
   singleRose.addEventListener("click",()=>{
